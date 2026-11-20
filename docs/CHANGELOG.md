@@ -80,6 +80,10 @@ comes back or a decision needs its background. Dates are from September 2026.
 
 ## Hyprland
 
+- **Wallpaper missing on the external monitor (2026-11-20).** The `qs-wallpaper` layer on `DP-9`
+  existed but stayed at alpha 0 (`hyprctl layers` → `a: 0`) while the bar and corners showed: its
+  fade-in got stuck during the hotplug modeset (`page-flip on DP-9 cancelled by modeset`). Fix: layer
+  rule `wallpaper-no-anim` (`no_anim`) in `conf/rules.lua`.
 - **Modular config.** The monolithic `hyprland.lua` was split into `conf/*.lua` modules.
 - **`input.lua` fix.** The CS2 scroll rule used `o.window(...)`, an Omarchy helper that does not
   exist here, and stopped the rest of the file from loading. Now `hl.window_rule(...)`. A duplicate
@@ -272,6 +276,8 @@ It happened several times with different causes:
 
 Things not yet verified on real hardware:
 
+- Wallpaper on the external monitor after a hotplug with the `wallpaper-no-anim` rule (if it
+  still fails, check `hyprctl layers` for `a: 0` and restart the shell).
 - Mouse wheel in CS2 and Minecraft with the M705 quirk (one weapon/slot per detent, no hotbar
   change on bumps).
 

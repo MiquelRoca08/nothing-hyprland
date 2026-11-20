@@ -53,6 +53,10 @@ CS35L56 amplifiers, and an IR camera. Look up your own with `lspci -k`, `hyprctl
 
 If the external monitor stays black after boot:
 
+0. **Bar visible but no wallpaper?** `hyprctl layers`: a `qs-wallpaper` with `a: 0` is a stuck
+   fade-in (see the `wallpaper-no-anim` rule in `conf/rules.lua`). Restarting the shell fixes it:
+   `pkill -x qs; hyprctl dispatch 'hl.dsp.exec_cmd("qs")'`.
+
 1. **Does the kernel see it?** `cat /sys/class/drm/card*-DP-*/status`. `disconnected` means
    something physical: cable, input, or the monitor's deep sleep.
 2. **Does Hyprland use it?** `hyprctl monitors`.

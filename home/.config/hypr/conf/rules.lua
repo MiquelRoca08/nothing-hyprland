@@ -44,6 +44,14 @@ hl.layer_rule({
     no_anim = true,
 })
 
+-- Wallpaper appears without fade: on monitor hotplug the fade-in could stay stuck at alpha 0
+-- (page-flip cancelled by the modeset), leaving the external monitor without background
+hl.layer_rule({
+    name  = "wallpaper-no-anim",
+    match = { namespace = "^qs-wallpaper$" },
+    no_anim = true,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
