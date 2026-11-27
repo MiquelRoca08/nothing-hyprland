@@ -38,6 +38,33 @@ ddc_bus() {
     echo "$bus"
 }
 
+# Percentage change: VALUE (60%, 5%+, 5%-) applied to CUR (0-100), clamped to [LOW, 100]
+pct() {
+    v=$(echo "$1" | tr -d '%+-')
+    case "$1" in *+) n=$(( $2 + v )) ;; *-) n=$(( $2 - v )) ;; *) n=$v ;; esac
+    [ "$n" -lt "$3" ] && n=$3
+    [ "$n" -gt 100 ] && n=100
+    echo "$n"
+}
+
+# Forced HDR (cm = "hdr") on the eDP: the panel ignores the backlight, so brightness is
+# sdrbrightness in monitors.lua (Hyprland reloads it on save). 100 % = HDR_SDR_MAX.
+hdr_max=${HDR_SDR_MAX:-5}
+monitors="$HOME/.config/hypr/conf/monitors.lua"
+hdr_sdr=$(hyprctl monitors -j | jq -r --arg m "$mon" \
+    '.[] | select(.name == $m and .colorManagementPreset == "hdr") | .sdrBrightness')
+if [ -n "$hdr_sdr" ]; then
+    cur=$(awk -v s="$hdr_sdr" -v m="$hdr_max" 'BEGIN { printf "%d", s / m * 100 + 0.5 }')
+    [ "$1" = get ] && { echo "$cur"; exit; }
+    new=$(awk -v n="$(pct "$2" "$cur" 5)" -v m="$hdr_max" 'BEGIN { printf "%.2f", n * m / 100 }')
+    if sed -n "/output *= *\"$mon\"/,/^})/p" "$monitors" | grep -q 'sdrbrightness'; then
+        sed -i "/output *= *\"$mon\"/,/^})/ s/\(sdrbrightness *= *\)[0-9.]*/\1$new/" "$monitors"
+    else
+        sed -i "/output *= *\"$mon\"/a\\	sdrbrightness = $new," "$monitors"
+    fi
+    exit
+fi
+
 # Internal panel
 case "$mon" in
     eDP-*)

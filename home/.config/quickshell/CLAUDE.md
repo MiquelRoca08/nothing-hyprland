@@ -189,7 +189,9 @@ Do not edit them by hand. `hl.config(...)` **cannot** be applied with `Hyprland.
   `onTriggered: { for (…) … }`.
 - **Brightness:** always use `scripts/brightness.sh get|set` (keys, OSD and Settings), never bare
   `brightnessctl`: there are two backlights and the default one (`nvidia_0`) is fake; the script
-  uses the one of the GPU the internal panel is connected to (now `amdgpu_bl1`). sysfs emits no
+  uses the one of the GPU the internal panel is connected to (now `amdgpu_bl1`). If the eDP runs forced
+  HDR (`cm = "hdr"`), the panel ignores the backlight and the script changes `sdrbrightness` in
+  `monitors.lua` instead. sysfs emits no
   events, so the OSD is triggered by the keybind with `qs ipc call osd brightness`. Volume is
   detected by itself (PipeWire).
 - **Notification `expireTimeout`:** some apps send it in ms and others in seconds;

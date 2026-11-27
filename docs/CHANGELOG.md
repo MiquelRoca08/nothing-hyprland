@@ -243,6 +243,9 @@ It happened several times with different causes:
   washed out in every combination: the panel's EDID has no PQ EOTF. Reverted, but the panel stayed
   stuck (ignored the backlight, oversaturated, crushed dark greys) until a full power off; see
   HARDWARE.md. During that state eDP-1 was switched from `cm = "dcip3"` to `"dp3"` (kept).
+- **27 Nov — Brightness keys with forced HDR on the eDP.** With `cm = "hdr"` the panel ignores
+  the backlight, so the keys did nothing. `scripts/brightness.sh` now scales `sdrbrightness` in
+  `monitors.lua` when the monitor's preset is `hdr`.
 - **27 Nov — Settings → Displays dropped color management.** Apply rewrote `hl.monitor` without
   `cm` and the `sdr*` values; `MonitorForm.qml` now writes them back from Hyprland's current values.
 

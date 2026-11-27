@@ -83,10 +83,13 @@ If the external monitor stays black after boot:
   OLED auto brightness limiting. The 1100 nits peak is HDR only, and HDR does not work here: the
   EDID advertises no PQ EOTF, and forcing `cm = "hdr"` with `supports_hdr = 1` looks washed out
   (the panel shows the PQ signal as SDR), whatever `sdr_min/max_luminance` or `sdr_eotf` say.
-- **Do not force HDR on this panel.** After the test the panel firmware stayed in a wrong mode even
-  with the config reverted: it ignored `amdgpu_bl1` (brightness keys did nothing, 0 % looked like
-  100 %), with oversaturated colours and crushed dark greys. Neither a modeset nor logging out fixed
-  it; only a full power off (`systemctl poweroff`, not a reboot) did.
+- **Forced HDR** (`cm = "hdr"` + `supports_hdr = 1`, tuned with high `sdrbrightness` and
+  `sdrsaturation`) is the only way to get a brighter image; it is a per-machine choice in
+  `monitors.lua`. In that mode the panel ignores `amdgpu_bl1`, so `scripts/brightness.sh` changes
+  `sdrbrightness` in `monitors.lua` instead (100 % = `HDR_SDR_MAX`, default 5; minimum 5 %).
+- After leaving forced HDR the panel firmware can stay in that mode (ignores the backlight,
+  oversaturated, crushed dark greys). Neither a modeset nor logging out fixes it; a full power off
+  (`systemctl poweroff`, not a reboot) does.
 - `cm = "dp3"` (Display P3: P3 gamut, sRGB transfer) is the preset for the internal panel;
   `dcip3` is the cinema one (gamma 2.6). The two were not compared with the panel in a good state.
 
