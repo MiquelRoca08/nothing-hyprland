@@ -83,6 +83,8 @@ If the external monitor stays black after boot:
   OLED auto brightness limiting. The 1100 nits peak is HDR only, and HDR does not work here: the
   EDID advertises no PQ EOTF, and forcing `cm = "hdr"` with `supports_hdr = 1` looks washed out
   (the panel shows the PQ signal as SDR), whatever `sdr_min/max_luminance` or `sdr_eotf` say.
+- Use `cm = "dp3"` (Display P3: P3 gamut, sRGB transfer) for the internal panel, not `dcip3`:
+  DCI-P3 is the cinema preset with gamma 2.6, which crushes dark greys into black.
 
 ## Audio (speakers and headset microphone)
 

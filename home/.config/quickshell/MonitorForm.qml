@@ -1,6 +1,7 @@
 // Form for one monitor (Settings → Display): resolution, refresh rate, scale, position, rotation,
 // VRR and 10-bit color. It starts from Hyprland's real values (so it respects what was edited by hand
-// in monitors.lua) and block() returns its hl.monitor({…}). SettingsDisplay applies it.
+// in monitors.lua; color management is kept as is) and block() returns its hl.monitor({…}).
+// SettingsDisplay applies it.
 import QtQuick
 import QtQuick.Layouts
 
@@ -87,7 +88,18 @@ ColumnLayout {
             `    transform = ${outTransform},\n` +
             `    vrr       = ${vrr},\n` +
             `    bitdepth  = ${tenBit ? 10 : 8},\n` +
+            colorLines() +
             "})"
+    }
+    // Color management is not in the form: keep Hyprland's current values (cm, and sdr* when not default)
+    function colorLines() {
+        const i = info ?? {}, out = []
+        if (i.colorManagementPreset) out.push(`    cm        = "${i.colorManagementPreset}",\n`)
+        const keep = [["sdrbrightness", i.sdrBrightness, 1], ["sdrsaturation", i.sdrSaturation, 1],
+                      ["sdr_min_luminance", i.sdrMinLuminance, 0.2], ["sdr_max_luminance", i.sdrMaxLuminance, 80]]
+        for (const [k, v, def] of keep)
+            if (v !== undefined && Math.abs(v - def) > 1e-6) out.push(`    ${k} = ${v},\n`)
+        return out.join("")
     }
 
     SettingsRow {

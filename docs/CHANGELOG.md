@@ -241,6 +241,10 @@ It happened several times with different causes:
   100 %; it was already at its SDR maximum. Forcing HDR on eDP-1 (`supports_hdr = 1`, `cm = "hdr"`,
   `sdr_max_luminance = 500`, low `sdr_min_luminance`, `sdr_eotf = "gamma22"`) looked grey and
   washed out in every combination: the panel's EDID has no PQ EOTF. Reverted; see HARDWARE.md.
+- **27 Nov — Crushed shadows on the internal OLED.** Dark greys showed as black: eDP-1 used
+  `cm = "dcip3"` (gamma 2.6). Switched to `cm = "dp3"` in `monitors.lua`. Settings → Displays also
+  dropped `cm` and the `sdr*` values on Apply; `MonitorForm.qml` now writes them back from
+  Hyprland's current values.
 
 - **G14 audio.** The speakers sounded muffled and volume keys did nothing; a wired headset's mic did
   not show up. A first fix, WirePlumber's `api.alsa.soft-mixer` with the hardware mixer fixed at
