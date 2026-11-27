@@ -237,6 +237,11 @@ It happened several times with different causes:
 
 ## Hardware and system (see [HARDWARE.md](HARDWARE.md))
 
+- **27 Nov — Internal OLED brightness / HDR (experiment, discarded).** The screen felt dim at
+  100 %; it was already at its SDR maximum. Forcing HDR on eDP-1 (`supports_hdr = 1`, `cm = "hdr"`,
+  `sdr_max_luminance = 500`, low `sdr_min_luminance`, `sdr_eotf = "gamma22"`) looked grey and
+  washed out in every combination: the panel's EDID has no PQ EOTF. Reverted; see HARDWARE.md.
+
 - **G14 audio.** The speakers sounded muffled and volume keys did nothing; a wired headset's mic did
   not show up. A first fix, WirePlumber's `api.alsa.soft-mixer` with the hardware mixer fixed at
   100 %, broke headphones (the "Headphone" control stayed at 0) and was removed in favour of the

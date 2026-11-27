@@ -78,6 +78,11 @@ If the external monitor stays black after boot:
   `brightnessctl` alone picks the wrong one. `scripts/brightness.sh` uses the backlight of the GPU
   the eDP panel is connected to, and adapts if the GPU mode changes.
 - External monitors use DDC/CI (see [SYSTEM.md](SYSTEM.md#external-monitor-brightness-ddcci)).
+- The panel is an OLED (Samsung ATNA40HQ14). At 100 % (`amdgpu_bl1` = max, about 496 nits) it is
+  at its SDR full-screen limit (500 nits in the EDID); white-heavy screens look dimmer because of
+  OLED auto brightness limiting. The 1100 nits peak is HDR only, and HDR does not work here: the
+  EDID advertises no PQ EOTF, and forcing `cm = "hdr"` with `supports_hdr = 1` looks washed out
+  (the panel shows the PQ signal as SDR), whatever `sdr_min/max_luminance` or `sdr_eotf` say.
 
 ## Audio (speakers and headset microphone)
 
