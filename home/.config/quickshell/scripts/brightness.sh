@@ -48,7 +48,9 @@ pct() {
 }
 
 # Forced HDR (cm = "hdr") on the eDP: the panel ignores the backlight, so brightness is
-# sdrbrightness in monitors.lua (Hyprland reloads it on save). 100 % = HDR_SDR_MAX.
+# sdrbrightness. 100 % = HDR_SDR_MAX. Each step is applied live with `hyprctl eval` of the monitor's
+# whole hl.monitor block; monitors.lua is written 1.5 s after the last step (saving it reloads the
+# config, which would cut the key repeat).
 hdr_max=${HDR_SDR_MAX:-5}
 monitors="$HOME/.config/hypr/conf/monitors.lua"
 hdr_sdr=$(hyprctl monitors -j | jq -r --arg m "$mon" \
@@ -57,11 +59,16 @@ if [ -n "$hdr_sdr" ]; then
     cur=$(awk -v s="$hdr_sdr" -v m="$hdr_max" 'BEGIN { printf "%d", s / m * 100 + 0.5 }')
     [ "$1" = get ] && { echo "$cur"; exit; }
     new=$(awk -v n="$(pct "$2" "$cur" 5)" -v m="$hdr_max" 'BEGIN { printf "%.2f", n * m / 100 }')
-    if sed -n "/output *= *\"$mon\"/,/^})/p" "$monitors" | grep -q 'sdrbrightness'; then
-        sed -i "/output *= *\"$mon\"/,/^})/ s/\(sdrbrightness *= *\)[0-9.]*/\1$new/" "$monitors"
-    else
-        sed -i "/output *= *\"$mon\"/a\\	sdrbrightness = $new," "$monitors"
-    fi
+    # In-place edit of the monitor's block (also used on the extracted block for eval)
+    edit="/output *= *\"$mon\"/,/^})/ s/\(sdrbrightness *= *\)[0-9.]*/\1$new/"
+    sed -n "/output *= *\"$mon\"/,/^})/p" "$monitors" | grep -q 'sdrbrightness' ||
+        edit="/output *= *\"$mon\"/a\\	sdrbrightness = $new,"
+    block=$(awk -v m="$mon" '/hl\.monitor\(\{/ { b = ""; f = 1 } f { b = b $0 "\n" }
+        f && /^\}\)/ { f = 0; if (b ~ ("output *= *\"" m "\"")) printf "%s", b }' "$monitors")
+    hyprctl eval "$(printf '%s' "$block" | sed "$edit")" >/dev/null
+    token="$$"; echo "$token" > "$cache.hdr"
+    ( sleep 1.5; [ "$(cat "$cache.hdr" 2>/dev/null)" = "$token" ] && sed -i "$edit" "$monitors" ) \
+        >/dev/null 2>&1 &
     exit
 fi
 
