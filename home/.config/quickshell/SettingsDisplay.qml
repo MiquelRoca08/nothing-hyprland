@@ -47,7 +47,7 @@ SettingsPage {
         for (const b of old.match(/hl\.monitor\(\{[\s\S]*?\}\)/g) ?? []) {
             const out = (b.match(/output\s*=\s*"([^"]+)"/) ?? [])[1]
             const f = page.forms.find(f => f.output === out)
-            if (f) { blocks.push(f.block()); done[out] = true } else blocks.push(b)
+            if (f) { blocks.push(f.block(b)); done[out] = true } else blocks.push(b)
         }
         for (const f of page.forms) if (!done[f.output]) blocks.push(f.block())
         previous = old

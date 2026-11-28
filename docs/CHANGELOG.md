@@ -247,7 +247,10 @@ It happened several times with different causes:
   the backlight, so the keys did nothing. `scripts/brightness.sh` now scales `sdrbrightness` in
   `monitors.lua` when the monitor's preset is `hdr`.
 - **27 Nov — Settings → Displays dropped color management.** Apply rewrote `hl.monitor` without
-  `cm` and the `sdr*` values; `MonitorForm.qml` now writes them back from Hyprland's current values.
+  `cm` and the `sdr*` values. **28 Nov:** the first fix (rebuilding them from `hyprctl monitors`)
+  still dropped `supports_hdr`, which Hyprland does not report: forced HDR fell back to `srgb` and
+  the brightness keys stopped working. `MonitorForm.block(old)` now keeps every key it does not
+  manage from the monitor's existing block, as written.
 
 - **G14 audio.** The speakers sounded muffled and volume keys did nothing; a wired headset's mic did
   not show up. A first fix, WirePlumber's `api.alsa.soft-mixer` with the hardware mixer fixed at

@@ -132,9 +132,8 @@ system's age (from the first line of `/var/log/pacman.log`, or the creation date
   and refresh rate (from its supported modes), scale (only values that give an integer logical
   size, e.g. at 2880×1800, 1.8 → 1600×1000 yes, 1.75 no), position, rotation, VRR and 10-bit
   colour. It starts from Hyprland's actual values (`hyprctl monitors`), so hand edits are
-  respected. Color management (`cm`, and `sdrbrightness`, `sdrsaturation`, `sdr_min_luminance`,
-  `sdr_max_luminance` when not default) is not in the form but is written back as Hyprland has it,
-  so applying does not drop it. **Apply** rewrites in `conf/monitors.lua` only the `hl.monitor` blocks of connected
+  respected. Keys the form does not manage (`cm`, `supports_hdr`, `sdr*`, `icc`…) are copied
+  from the monitor's existing block as written, so applying does not drop them. **Apply** rewrites in `conf/monitors.lua` only the `hl.monitor` blocks of connected
   monitors and reloads Hyprland; then you have **15 s to press "Keep"** or the previous file is
   restored. The rollback runs in a separate process (`$XDG_RUNTIME_DIR/monitors.lua.before` +
   `monitors-pending`), so it works even if Settings closes or the shell restarts. "Edit in nvim"

@@ -1,6 +1,6 @@
 // Form for one monitor (Settings → Display): resolution, refresh rate, scale, position, rotation,
 // VRR and 10-bit color. It starts from Hyprland's real values (so it respects what was edited by hand
-// in monitors.lua; color management is kept as is) and block() returns its hl.monitor({…}).
+// in monitors.lua; keys the form does not manage are kept) and block() returns its hl.monitor({…}).
 // SettingsDisplay applies it.
 import QtQuick
 import QtQuick.Layouts
@@ -79,7 +79,9 @@ ColumnLayout {
         dirty = true
     }
 
-    function block() {
+    // old: this monitor's current hl.monitor block in monitors.lua (if any). Keys the form does not
+    // manage (cm, supports_hdr, sdr*, icc…) are kept from it as written, comments included.
+    function block(old) {
         return "hl.monitor({\n" +
             `    output    = "${output}",\n` +
             `    mode      = "${res}@${rate}",\n` +
@@ -88,10 +90,17 @@ ColumnLayout {
             `    transform = ${outTransform},\n` +
             `    vrr       = ${vrr},\n` +
             `    bitdepth  = ${tenBit ? 10 : 8},\n` +
-            colorLines() +
+            (old ? keptLines(old) : colorLines()) +
             "})"
     }
-    // Color management is not in the form: keep Hyprland's current values (cm, and sdr* when not default)
+    readonly property var managed: ["output", "mode", "position", "scale", "transform", "vrr", "bitdepth"]
+    function keptLines(old) {
+        return old.split("\n").filter(l => {
+            const k = (l.match(/^\s*(\w+)\s*=/) ?? [])[1]
+            return k && !managed.includes(k)
+        }).map(l => l + "\n").join("")
+    }
+    // New monitor (no block yet): keep Hyprland's current color management (cm, and sdr* when not default)
     function colorLines() {
         const i = info ?? {}, out = []
         if (i.colorManagementPreset) out.push(`    cm        = "${i.colorManagementPreset}",\n`)
