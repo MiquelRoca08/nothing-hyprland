@@ -32,3 +32,11 @@ hl.window_rule({
     match = { class = "Minecraft.*" },
     scroll_mouse = 1.0,
 })
+
+-- Terminals scroll whole lines, so the general touchpad factor (Settings, 0.1) feels too slow
+-- there. 3.0 × 0.1 = 0.3 in Alacritty and the shell's Alacritty windows (TUI.float, menu-terminal).
+hl.window_rule({
+    name = "terminal-touchpad-scroll",
+    match = { class = "Alacritty|TUI.*|menu-terminal" },
+    scroll_touchpad = 3.0,
+})

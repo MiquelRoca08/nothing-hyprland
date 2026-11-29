@@ -176,6 +176,10 @@ If the external monitor stays black after boot:
 - `conf/input.lua` sets `scroll_mouse = 1.0` for CS2 and Minecraft (class `Minecraft.*`, e.g.
   `Minecraft* 26.2`): with the M705's `scroll_factor = 0.6` a detent was 0.6 of a step, so XWayland
   sent a wheel click only every other detent and Minecraft skipped or missed slots.
+- `conf/input.lua` also sets `scroll_touchpad = 3.0` for terminals (`Alacritty`, `TUI.*`,
+  `menu-terminal`): they scroll whole lines, so the general touchpad factor (0.1, Settings → Keyboard
+  and mouse) felt too slow there; 3.0 × 0.1 = 0.3. Alacritty's own `scrolling.multiplier` (3, the
+  default) made no noticeable difference.
 - Window rule patterns are matched against the **whole** string (RE2 full match): `^Minecraft`
   never matched the title `Minecraft* 26.2 - Un jugador`. Use `Minecraft.*`.
 
