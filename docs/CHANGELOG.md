@@ -242,7 +242,9 @@ It happened several times with different causes:
   has an empty root on 7.3. Added `system/etc/dkms/nvidia.conf` and
   `system/etc/dkms/nvidia/patches/0001-nv-pci-sysfs-config-kernel-7.3.patch` (CachyOS's
   `scoped_with_init_fs()` fix, rebased on 620.73.04), applied only while it still applies. Needs
-  `nvidia-open-dkms` + `linux-headers` instead of `nvidia-open`.
+  `nvidia-open-dkms` + `linux-headers` instead of `nvidia-open`. Verified: `Enabled (fine-grained)`
+  and `suspended` with no external monitor. Hyprland holding `/dev/nvidia0` does not block it; an
+  app with a CUDA context does (here `tesela`, which probes NVENC on start).
 - **29 Nov — NVIDIA dGPU always on.** It never suspended, even in `power-saver`:
   `power/control` was `on` and the driver had runtime D3 disabled by default. Added
   `system/etc/modprobe.d/nvidia-pm.conf` (`NVreg_DynamicPowerManagement=0x02`) and
@@ -300,7 +302,6 @@ It happened several times with different causes:
 
 ## Open items
 
-- Check after switching to `nvidia-open-dkms` and rebooting that the driver says `Runtime D3 status: Enabled (fine-grained)`, the GPU reaches `suspended`, and Firefox, rog-control-center, `tesela` or Hyprland do not keep it awake.
 Things not yet verified on real hardware:
 
 - Wallpaper on the external monitor after a hotplug with the `wallpaper-no-anim` rule (if it
