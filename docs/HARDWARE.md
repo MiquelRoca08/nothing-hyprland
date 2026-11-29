@@ -38,6 +38,14 @@ CS35L56 amplifiers, and an IR camera. Look up your own with `lspci -k`, `hyprctl
 - **No X11 display manager.** SDDM (X11) picked the NVIDIA GPU as primary and drew the login on a
   GPU with no visible outputs, leaving the panel black. The setup uses greetd autologin + the
   shell's lock screen instead, so no display manager ever touches X11.
+- **dGPU power-off (runtime D3).** `system/etc/modprobe.d/nvidia-pm.conf`
+  (`NVreg_DynamicPowerManagement=0x02`) and `system/etc/udev/rules.d/80-nvidia-pm.rules`
+  (`power/control=auto`) let the NVIDIA GPU suspend when nothing uses it. Without them it stays
+  powered all the time, even in `power-saver` (that profile does not touch the dGPU). Check with
+  `cat /sys/bus/pci/devices/<nvidia>/power/runtime_status` (`suspended`) and
+  `/proc/driver/nvidia/gpus/*/power` (`Runtime D3 status: Enabled`). Any process using it wakes
+  it (`nvidia-smi`, a browser decoding video on it, a monitor on its ports). Hyprland is not
+  limited to the iGPU (`AQ_DRM_DEVICES`), because the external ports are on the NVIDIA GPU.
 - **Waking the dGPU.** The bar's system monitor and battery tooltips read the NVIDIA GPU's runtime
   power state from sysfs (which does not wake it) and only call `nvidia-smi` when it is already
   active.

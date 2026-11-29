@@ -237,6 +237,11 @@ It happened several times with different causes:
 
 ## Hardware and system (see [HARDWARE.md](HARDWARE.md))
 
+- **29 Nov — NVIDIA dGPU always on.** It never suspended, even in `power-saver`:
+  `power/control` was `on` and the driver had runtime D3 disabled by default. Added
+  `system/etc/modprobe.d/nvidia-pm.conf` (`NVreg_DynamicPowerManagement=0x02`) and
+  `system/etc/udev/rules.d/80-nvidia-pm.rules` (`power/control=auto`). Not related to HDR (eDP-1
+  is on the AMD GPU).
 - **27 Nov — Internal OLED brightness / HDR (experiment, discarded).** The screen felt dim at
   100 %; it was already at its SDR maximum. Forcing HDR on eDP-1 (`supports_hdr = 1`, `cm = "hdr"`,
   `sdr_max_luminance = 500`, low `sdr_min_luminance`, `sdr_eotf = "gamma22"`) looked grey and
@@ -289,6 +294,7 @@ It happened several times with different causes:
 
 ## Open items
 
+- Check after a reboot that the NVIDIA GPU reaches `suspended` and that Firefox, rog-control-center or Hyprland do not keep it awake.
 Things not yet verified on real hardware:
 
 - Wallpaper on the external monitor after a hotplug with the `wallpaper-no-anim` rule (if it
