@@ -179,7 +179,7 @@ If the external monitor stays black after boot:
 - `conf/input.lua` also sets `scroll_touchpad = 0.3` for terminals (`Alacritty`, `TUI.*`,
   `menu-terminal`): they scroll whole lines, so the general touchpad factor (0.1, Settings → Keyboard
   and mouse) felt too slow there. Like `scroll_mouse`, it replaces the factor instead of multiplying it. Alacritty's own `scrolling.multiplier` (3, the
-  default) made no noticeable difference.
+  default) made no noticeable difference. The shell's Settings window (title `Settings`) gets the same 0.3.
 - Window rule patterns are matched against the **whole** string (RE2 full match): `^Minecraft`
   never matched the title `Minecraft* 26.2 - Un jugador`. Use `Minecraft.*`.
 

@@ -40,3 +40,9 @@ hl.window_rule({
     match = { class = "Alacritty|TUI.*|menu-terminal" },
     scroll_touchpad = 0.3,
 })
+-- Same for the shell's Settings window (matched by title, like qs-settings in conf/rules.lua).
+hl.window_rule({
+    name = "settings-touchpad-scroll",
+    match = { title = "^Settings$" },
+    scroll_touchpad = 0.3,
+})
