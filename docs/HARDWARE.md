@@ -61,6 +61,12 @@ CS35L56 amplifiers, and an IR camera. Look up your own with `lspci -k`, `hyprctl
   power state from sysfs (which does not wake it) and only call `nvidia-smi` when it is already
   active.
 - **walker renderer.** `GSK_RENDERER=ngl` works on both GPUs; `cairo` left rendering artifacts.
+- **Firefox video decoding on the iGPU.** With `libva-nvidia-driver` installed, Firefox's RDD
+  process decoded video on the NVIDIA GPU and kept it awake (~10 W in `nvidia-smi`, P4).
+  `conf/env.lua` sets `MOZ_DRM_DEVICE` to the first non-NVIDIA render node (read from
+  `/sys/class/drm/renderD*/device/vendor`, only when there is also an NVIDIA one), and
+  `conf/autostart.lua` passes it to the user services so Firefox started from walker gets it too.
+  Check with `lsof /dev/nvidia*` while a video plays: no `RDD Process`.
 - **WebKitGTK apps on the iGPU.** Modrinth App (Tauri) lagged: its package wrapper sets
   `WEBKIT_DISABLE_DMABUF_RENDERER=1` whenever an NVIDIA GPU exists, and glvnd picks NVIDIA's EGL
   first, so it rendered on the dGPU through a slow fallback. `~/.local/bin/modrinth-app` (first in

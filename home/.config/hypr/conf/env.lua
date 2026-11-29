@@ -21,3 +21,19 @@ local path = os.getenv("PATH") or "/usr/local/bin:/usr/bin"
 if not (":" .. path .. ":"):find(":" .. bin .. ":", 1, true) then
     hl.env("PATH", bin .. ":" .. path)
 end
+
+-- Hybrid laptops: Firefox decodes video on the first VA-API device it finds, which can be the
+-- NVIDIA one, keeping the dGPU awake (~10 W). Point it at the first non-NVIDIA render node.
+local function vendor(node)
+    local f = io.open("/sys/class/drm/" .. node .. "/device/vendor")
+    if not f then return nil end
+    local v = f:read("l")
+    f:close()
+    return v
+end
+local igpu, nvidia
+for i = 128, 135 do
+    local v = vendor("renderD" .. i)
+    if v == "0x10de" then nvidia = true elseif v and not igpu then igpu = "/dev/dri/renderD" .. i end
+end
+if nvidia and igpu then hl.env("MOZ_DRM_DEVICE", igpu) end

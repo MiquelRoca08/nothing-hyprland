@@ -237,6 +237,10 @@ It happened several times with different causes:
 
 ## Hardware and system (see [HARDWARE.md](HARDWARE.md))
 
+- **29 Nov — Firefox kept the dGPU awake.** With runtime D3 working the dGPU still woke up while
+  watching video: Firefox's RDD process decoded on NVIDIA (`libva-nvidia-driver`), ~10 W of an
+  ~18 W total. `conf/env.lua` now sets `MOZ_DRM_DEVICE` to the iGPU's render node;
+  `conf/autostart.lua` imports it into the user services.
 - **29 Nov — dGPU still on: driver bug with kernel 7.3.** After the fix below the driver still said
   `Runtime D3 status: Not supported`: 620.73.04 opens the PCI `config` file from a kthread, which
   has an empty root on 7.3. Added `system/etc/dkms/nvidia.conf` and
