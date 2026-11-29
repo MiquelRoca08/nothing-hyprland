@@ -84,7 +84,7 @@ inactivity cancels.
 | `Print` / `SUPER+CTRL+C` | screenshot menu |
 | `SHIFT+Print` / `SUPER+SHIFT+S` | capture a region (like Win+Shift+S) |
 | `ALT+Print` | record menu (or stop the recording) |
-| `SUPER+ENTER` / `SUPER+Q` | terminal |
+| `SUPER+ENTER` | terminal |
 | `SUPER+W` | close window |
 | `SUPER+M` | log out |
 | `SUPER+T` | floating / tiled |
