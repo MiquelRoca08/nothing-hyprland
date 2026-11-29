@@ -237,6 +237,12 @@ It happened several times with different causes:
 
 ## Hardware and system (see [HARDWARE.md](HARDWARE.md))
 
+- **29 Nov — dGPU still on: driver bug with kernel 7.3.** After the fix below the driver still said
+  `Runtime D3 status: Not supported`: 620.73.04 opens the PCI `config` file from a kthread, which
+  has an empty root on 7.3. Added `system/etc/dkms/nvidia.conf` and
+  `system/etc/dkms/nvidia/patches/0001-nv-pci-sysfs-config-kernel-7.3.patch` (CachyOS's
+  `scoped_with_init_fs()` fix, rebased on 620.73.04), applied only while it still applies. Needs
+  `nvidia-open-dkms` + `linux-headers` instead of `nvidia-open`.
 - **29 Nov — NVIDIA dGPU always on.** It never suspended, even in `power-saver`:
   `power/control` was `on` and the driver had runtime D3 disabled by default. Added
   `system/etc/modprobe.d/nvidia-pm.conf` (`NVreg_DynamicPowerManagement=0x02`) and
@@ -294,7 +300,7 @@ It happened several times with different causes:
 
 ## Open items
 
-- Check after a reboot that the NVIDIA GPU reaches `suspended` and that Firefox, rog-control-center or Hyprland do not keep it awake.
+- Check after switching to `nvidia-open-dkms` and rebooting that the driver says `Runtime D3 status: Enabled (fine-grained)`, the GPU reaches `suspended`, and Firefox, rog-control-center, `tesela` or Hyprland do not keep it awake.
 Things not yet verified on real hardware:
 
 - Wallpaper on the external monitor after a hotplug with the `wallpaper-no-anim` rule (if it

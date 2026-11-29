@@ -22,7 +22,7 @@ CS35L56 amplifiers, and an IR camera. Look up your own with `lspci -k`, `hyprctl
 | Limine background | `system/boot/EFI/BOOT/limine-nothing.png` | Drawn for 2880×1800; stretched at other resolutions |
 | Personal input rules | `conf/input.lua`, `system/etc/libinput/local-overrides.quirks` | A Logitech M705 rule (flat acceleration, slower scroll, no hi-res wheel) and CS2/Minecraft scroll rules; harmless without those devices/apps |
 | Autostarted apps | `conf/autostart-local.lua` (not in git) | The repo only starts the desktop itself; your apps (on the reference laptop: `steam`, `rog-control-center`, `discord`) go in this list, imported from your previous config by `./install.sh links` |
-| GPU drivers | not in `packages.txt` | Install your GPU's drivers yourself (e.g. `nvidia-open` + `nvidia-utils`) |
+| GPU drivers | not in `packages.txt` | Install your GPU's drivers yourself (e.g. `nvidia-open-dkms` + `linux-headers` + `nvidia-utils`; DKMS is needed for the runtime D3 patch below) |
 
 ## Hybrid graphics (AMD iGPU + NVIDIA dGPU)
 
@@ -46,6 +46,17 @@ CS35L56 amplifiers, and an IR camera. Look up your own with `lspci -k`, `hyprctl
   `/proc/driver/nvidia/gpus/*/power` (`Runtime D3 status: Enabled`). Any process using it wakes
   it (`nvidia-smi`, a browser decoding video on it, a monitor on its ports). Hyprland is not
   limited to the iGPU (`AQ_DRM_DEVICES`), because the external ports are on the NVIDIA GPU.
+- **Runtime D3 on kernel 7.3 (driver patch).** With kernel 7.3 the driver reports
+  `Runtime D3 status: Not supported` and the dGPU never suspends, even with the options above.
+  Since 615 the driver probes in an `nv-probe` kthread, and on 7.3 kthreads have an empty root, so
+  its `filp_open()` of `/sys/bus/pci/devices/<id>/config` fails and it decides runtime PM is
+  unavailable. The fix is CachyOS's patch (linux-cachyos PR #1096): open the file under
+  `scoped_with_init_fs()`. It needs the DKMS driver (`nvidia-open-dkms` + `linux-headers`, not the
+  prebuilt `nvidia-open`). `system/etc/dkms/nvidia.conf` adds
+  `system/etc/dkms/nvidia/patches/0001-nv-pci-sysfs-config-kernel-7.3.patch` to every build, but
+  only while `patch --dry-run` says it applies: a driver that already has the fix (or changed that
+  code) builds unpatched instead of failing. When NVIDIA ships the fix, delete both files. Check a
+  build with `dkms status` and `grep -i patch /var/lib/dkms/nvidia/*/build/make.log`.
 - **Waking the dGPU.** The bar's system monitor and battery tooltips read the NVIDIA GPU's runtime
   power state from sysfs (which does not wake it) and only call `nvidia-smi` when it is already
   active.
