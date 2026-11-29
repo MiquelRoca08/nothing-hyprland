@@ -17,3 +17,6 @@ padding = { x = 12, y = 10 }
 [font]
 normal = { family = "JetBrainsMono Nerd Font" }
 size = 11
+
+[scrolling]
+multiplier = 3
