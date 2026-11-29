@@ -237,6 +237,9 @@ It happened several times with different causes:
 
 ## Hardware and system (see [HARDWARE.md](HARDWARE.md))
 
+- **29 Nov — btop kept the dGPU awake.** Its NVML polling woke the GPU every 2 s. Added
+  `home/.config/btop/btop.conf` (`shown_gpus = "amd intel"`) and linked it in `links.txt`.
+  Verified: btop open, dGPU `suspended`; with Firefox playing video too, ~13 W instead of ~18 W.
 - **29 Nov — Firefox kept the dGPU awake.** With runtime D3 working the dGPU still woke up while
   watching video: Firefox's RDD process decoded on NVIDIA (`libva-nvidia-driver`), ~10 W of an
   ~18 W total. `conf/env.lua` now sets `MOZ_DRM_DEVICE` to the iGPU's render node;

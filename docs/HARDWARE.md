@@ -67,6 +67,10 @@ CS35L56 amplifiers, and an IR camera. Look up your own with `lspci -k`, `hyprctl
   `/sys/class/drm/renderD*/device/vendor`, only when there is also an NVIDIA one), and
   `conf/autostart.lua` passes it to the user services so Firefox started from walker gets it too.
   Check with `lsof /dev/nvidia*` while a video plays: no `RDD Process`.
+- **btop without NVIDIA.** btop polls NVML every `update_ms`, and every poll wakes the dGPU, so it
+  never suspended while btop was open. `home/.config/btop/btop.conf` sets
+  `shown_gpus = "amd intel"`: btop still shows the iGPU and does not touch the NVIDIA one. btop
+  rewrites the whole file on exit (`save_config_on_exit`), so it is the full default config.
 - **WebKitGTK apps on the iGPU.** Modrinth App (Tauri) lagged: its package wrapper sets
   `WEBKIT_DISABLE_DMABUF_RENDERER=1` whenever an NVIDIA GPU exists, and glvnd picks NVIDIA's EGL
   first, so it rendered on the dGPU through a slow fallback. `~/.local/bin/modrinth-app` (first in

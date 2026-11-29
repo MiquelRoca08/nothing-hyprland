@@ -5,6 +5,7 @@
 .config/alacritty
 .config/bash
 .config/fastfetch
+.config/btop/btop.conf
 .config/nvim/plugin/clipboard.lua
 .config/gtk-3.0/gtk.css
 .config/gtk-4.0/gtk.css
