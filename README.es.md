@@ -45,7 +45,7 @@ Aquí irán capturas del escritorio, la app de Ajustes, el menú del sistema y l
 - **UEFI**, con la partición EFI montada en **`/boot`** (1 GiB aprox.: la imagen unificada del
   kernel ocupa ~170 MiB y cada snapshot puede guardar su copia).
 - El kernel **`linux`** (el preset de la UKI es `/etc/mkinitcpio.d/linux.preset`) y los **drivers
-  de tu gráfica** (no están en `packages.txt`; p. ej. `nvidia-open` + `nvidia-utils` para NVIDIA).
+  de tu gráfica** (no están en `packages.txt`; p. ej. `nvidia-open-dkms` + `linux-headers` + `nvidia-utils` para NVIDIA; ver docs/HARDWARE.md).
 - **Limine** como gestor de arranque. El instalador escribe su configuración (`/boot/limine.conf`),
   pero no instala Limine en la ESP ni crea la entrada de arranque del firmware.
 - **btrfs recomendado**, con la raíz en un subvolumen `@` y home en `@home`: la plantilla de Limine

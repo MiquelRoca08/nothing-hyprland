@@ -44,7 +44,7 @@ Screenshots of the desktop, the Settings app, the system menu and the lock scree
 - **UEFI**, with the EFI system partition mounted at **`/boot`** (about 1 GiB: the unified kernel
   image is ~170 MiB and each snapshot may keep its own copy).
 - The **`linux`** kernel (the UKI preset is `/etc/mkinitcpio.d/linux.preset`) and your **GPU
-  drivers** (not in `packages.txt`; e.g. `nvidia-open` + `nvidia-utils` for NVIDIA).
+  drivers** (not in `packages.txt`; e.g. `nvidia-open-dkms` + `linux-headers` + `nvidia-utils` for NVIDIA; see docs/HARDWARE.md).
 - **Limine** as the boot loader. The installer writes its config (`/boot/limine.conf`) but does not
   install Limine to the ESP or create the firmware boot entry.
 - **btrfs recommended**, with the root in a `@` subvolume and home in `@home`: the Limine template
