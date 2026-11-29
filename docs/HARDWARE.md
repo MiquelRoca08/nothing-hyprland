@@ -56,7 +56,7 @@ CS35L56 amplifiers, and an IR camera. Look up your own with `lspci -k`, `hyprctl
   `system/etc/dkms/nvidia/patches/0001-nv-pci-sysfs-config-kernel-7.3.patch` to every build, but
   only while `patch --dry-run` says it applies: a driver that already has the fix (or changed that
   code) builds unpatched instead of failing. When NVIDIA ships the fix, delete both files. Check a
-  build with `dkms status` and `grep -i patch /var/lib/dkms/nvidia/*/build/make.log`.
+  build with `dkms status` and `sudo sh -c 'grep -i "applying patch" /var/lib/dkms/nvidia/*/*/x86_64/log/make.log'`.
 - **Waking the dGPU.** The bar's system monitor and battery tooltips read the NVIDIA GPU's runtime
   power state from sysfs (which does not wake it) and only call `nvidia-smi` when it is already
   active.
