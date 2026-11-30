@@ -252,6 +252,10 @@ It happened several times with different causes:
   `nvidia-open-dkms` + `linux-headers` instead of `nvidia-open`. Verified: `Enabled (fine-grained)`
   and `suspended` with no external monitor. Hyprland holding `/dev/nvidia0` does not block it; an
   app with a CUDA context does (here `tesela`, which probes NVENC on start).
+- **30 Nov — Spotify dim and grey on the eDP.** With forced HDR (`cm = "hdr"`) Spotify missed the
+  SDR boost other windows get; most likely the color space Chromium declares is not one Hyprland
+  boosts (not checked). Added `--disable-features=WaylandWpColorManagerV1` to
+  `home/.config/spotify-launcher.conf`.
 - **29 Nov — NVIDIA dGPU always on.** It never suspended, even in `power-saver`:
   `power/control` was `on` and the driver had runtime D3 disabled by default. Added
   `system/etc/modprobe.d/nvidia-pm.conf` (`NVreg_DynamicPowerManagement=0x02`) and

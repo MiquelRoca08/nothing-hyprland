@@ -119,4 +119,6 @@ Backspace runs `menu-back` (go back one level) and everything else keeps working
   screen. Steam's own scaling options do not help: `STEAM_FORCE_DESKTOPUI_SCALING` is ignored by the
   current client and `-forcedesktopscaling` only takes integers.
 - Prefer native Wayland where the app supports it: Spotify runs with `--ozone-platform=wayland`
-  (`~/.config/spotify-launcher.conf`).
+  (`~/.config/spotify-launcher.conf`). It also gets `--disable-features=WaylandWpColorManagerV1`: with
+  Chromium's Wayland color management on, it looked dim and grey on a monitor with forced HDR, most
+  likely because Hyprland did not apply `sdrbrightness`/`sdrsaturation` to it.
