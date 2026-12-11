@@ -141,6 +141,23 @@ If the external monitor stays black after boot:
   headphones stay silent.
 - A monitor's headphone jack is output only (DisplayPort has no input channel); the headset mic
   only works on the laptop's jack.
+- **Microphone volume shared by the card's input ports.** WirePlumber stores the volume per route
+  (port) in `~/.local/state/wireplumber/default-routes`: the internal mic and the jack mic are two
+  routes of the same source, and a route never adjusted starts at
+  `device.routes.default-source-volume` (100%). So plugging something into the jack (or booting
+  with it plugged) jumped the input to 100%. `home/.local/share/wireplumber/scripts/custom/shared-input-volume.lua`
+  (loaded by `home/.config/wireplumber/wireplumber.conf.d/50-shared-input-volume.conf`) keeps one
+  input volume per card in `~/.local/state/wireplumber/shared-input-volume` and puts it on
+  whichever input route WirePlumber selects. Not hardware-specific: it applies to every card.
+  - It only stores a volume after WirePlumber restored the route (route seen with `save=false`,
+    then `save=true` after a change by hand): on startup the driver reports the route at its init
+    volume (100%) with `save=true` before the restore.
+  - WirePlumber looks for Lua scripts in `$XDG_DATA_HOME/wireplumber/scripts`, **not** in
+    `~/.config/wireplumber/scripts`: a `required` component it cannot find stops WirePlumber
+    (no audio at all). Check after a change: `journalctl --user -u wireplumber -b`.
+  - An app can still set the mic to 100% itself, and that value is stored like a change by hand
+    (WirePlumber cannot tell who changed it). Seen here right after WirePlumber starts, with
+    Discord and Steam voice running; see "Open items" in [CHANGELOG.md](CHANGELOG.md).
 - `/var/lib/alsa/asound.state` stores the mixer state (`sudo alsactl store`); `alsa-restore.service`
   restores it on boot. The installer only copies it if it does not exist.
 

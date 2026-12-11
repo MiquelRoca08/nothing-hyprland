@@ -17,6 +17,8 @@
 .local/share/icons/Win11-Fluent-Dark
 .config/quickshell
 .config/xdg-terminals.list
+.config/wireplumber
+.local/share/wireplumber/scripts/custom
 .local/bin/walker-launch
 .local/bin/walker-restart
 .local/bin/walker-config

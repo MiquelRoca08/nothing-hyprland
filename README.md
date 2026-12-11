@@ -162,6 +162,7 @@ always were and the change is already in the repo.
 | `home/.config/hypr/` | Modular Hyprland config (`hyprland.lua` + `conf/`); `conf/shell-settings.lua`, `conf/theme.lua` and `hypridle.conf` are generated (not in git) |
 | `home/.config/quickshell/` | The shell; `CLAUDE.md` there is the guide to its design rules and known QML pitfalls |
 | `home/.config/walker/`, `home/.config/elephant/` | Launcher (theme `nothing`, based on Omarchy's) and its providers and Lua menus |
+| `home/.config/wireplumber/`, `home/.local/share/wireplumber/scripts/custom/` | WirePlumber: one microphone volume per card, shared by its input ports |
 | `home/.config/alacritty/`, `bash/`, `fastfetch/`, `btop/btop.conf`, `gtk-3.0/`, `gtk-4.0/`, `nvim/plugin/clipboard.lua` | Terminal, prompt (with colored `ls`/`eza`), fetch, btop (no NVIDIA polling), GTK palette and nvim clipboard |
 | `home/.local/bin/` | Scripts: `menu` (system menu), `screenshot`, `record`, `packages`, `webapp`, `tui`, `lock-screen`, `share-picker`, `modrinth-app`, `menu-keybinds`… |
 | `home/.local/share/` | Doto font (OFL) and the «NothingOS» GTK theme (adw-gtk3-dark renamed) |

@@ -237,6 +237,13 @@ It happened several times with different causes:
 
 ## Hardware and system (see [HARDWARE.md](HARDWARE.md))
 
+- **11 Dec — Microphone volume back to 100%.** WirePlumber keeps one volume per port: the jack mic
+  route (never adjusted, so `default-source-volume` = 100%) took over from the internal mic when
+  something was plugged in. Added the WirePlumber script `shared-input-volume.lua` and its
+  `wireplumber.conf.d` drop-in (one input volume per card), linked in `links.txt`. Verified: it
+  loads and puts the stored volume on the route WirePlumber restores. Also seen: right after
+  WirePlumber starts, a client sets the internal mic to 100% (`save=true`), see "Open items".
+
 - **29 Nov — btop kept the dGPU awake.** Its NVML polling woke the GPU every 2 s. Added
   `home/.config/btop/btop.conf` (`shown_gpus = "amd intel"`) and linked it in `links.txt`.
   Verified: btop open, dGPU `suspended`; with Firefox playing video too, ~13 W instead of ~18 W.
@@ -332,3 +339,7 @@ Things not yet verified on real hardware:
 - Creating and opening a web app.
 - The external monitor keeps its picture across reboots with `plymouth-start.service` masked.
 - A full real update with the current `arch-update`.
+- Microphone volume: switching between the internal and the jack mic keeps the volume
+  (`shared-input-volume.lua`). And which app sets the mic to 100% when WirePlumber (re)starts:
+  with Discord and Steam closed, `systemctl --user restart wireplumber` and then
+  `wpctl get-volume @DEFAULT_AUDIO_SOURCE@` must keep the value; if so, reopen them one by one.
