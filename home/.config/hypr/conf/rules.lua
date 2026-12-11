@@ -87,3 +87,13 @@ hl.window_rule({
     center = true,
     size   = "875 600",
 })
+
+-- Ableton (Wine): it asks for absolute positions remembered from another monitor layout, and
+-- with eDP-1 below DP-9 many land in the dead zone above eDP-1. Center new windows, but only
+-- titled ones: menus and submenus have an empty title and must stay where Ableton puts them.
+hl.window_rule({
+    name  = "ableton-center",
+    match = { class = "^ableton live .*\\.exe$", title = "^.+$" },
+    float  = true,
+    center = true,
+})

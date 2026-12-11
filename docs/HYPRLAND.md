@@ -122,3 +122,13 @@ Backspace runs `menu-back` (go back one level) and everything else keeps working
   (`~/.config/spotify-launcher.conf`). It also gets `--disable-features=WaylandWpColorManagerV1`: with
   Chromium's Wayland color management on, it looked dim and grey on a monitor with forced HDR, most
   likely because Hyprland did not apply `sdrbrightness`/`sdrsaturation` to it.
+
+## Ableton (Wine) windows off-screen
+
+- Ableton remembers absolute window positions from older monitor layouts. With eDP-1 at `0x600` and
+  DP-9 at `1600x0`, the area above eDP-1 and left of DP-9 is empty, so some plugin windows and
+  dialogs opened there (e.g. a window at `593,447` on eDP-1).
+- `conf/rules.lua` rule `ableton-center` (class `^ableton live .*\.exe$`): float + center on open, only for windows with a title (menus and submenus have none and
+  were wrongly centered by the first version of the rule).
+  Only affects windows opened after a config reload; to rescue an existing one, focus it and run
+  `hyprctl dispatch 'hl.dsp.window.center()'` (the classic `centerwindow` is an error in 0.56).

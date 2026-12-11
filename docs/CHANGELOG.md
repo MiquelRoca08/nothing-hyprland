@@ -80,6 +80,9 @@ comes back or a decision needs its background. Dates are from September 2026.
 
 ## Hyprland
 
+- **Ableton windows opening off-screen (2026-12-06).** Wine asks for remembered absolute positions
+  that fall in the empty zone above eDP-1. Added the `ableton-center` rule in `conf/rules.lua`
+  (float + center). See [HYPRLAND.md](HYPRLAND.md#ableton-wine-windows-off-screen).
 - **Wallpaper missing on the external monitor (2026-11-20).** The `qs-wallpaper` layer on `DP-9`
   existed but stayed at alpha 0 (`hyprctl layers` → `a: 0`) while the bar and corners showed: its
   fade-in got stuck during the hotplug modeset (`page-flip on DP-9 cancelled by modeset`). Fix: layer
