@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep Caps Lock in sync across keyboards (Hyprland keeps one state per keyboard)
+
+[Service]
+ExecStart=/usr/local/bin/caps-lock-sync
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+
+[Install]
+WantedBy=multi-user.target

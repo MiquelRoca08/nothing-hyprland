@@ -240,6 +240,11 @@ It happened several times with different causes:
 
 ## Hardware and system (see [HARDWARE.md](HARDWARE.md))
 
+- **11 Dec — Caps Lock turning on by itself, LED off.** Hyprland keeps caps per keyboard; the
+  built-in ITE keyboard had caps on (`capsLock: true`, `input27::capslock` at 0) while the
+  external one was in use, so it showed up after any key or Fn hotkey from the laptop. Added
+  `caps-lock-sync` (`system/usr/local/bin/`, `caps-lock-sync.service`, enabled by the `services`
+  module), which mirrors Caps Lock presses to every keyboard.
 - **11 Dec — Microphone volume back to 100%.** WirePlumber keeps one volume per port: the jack mic
   route (never adjusted, so `default-source-volume` = 100%) took over from the internal mic when
   something was plugged in. Added the WirePlumber script `shared-input-volume.lua` and its

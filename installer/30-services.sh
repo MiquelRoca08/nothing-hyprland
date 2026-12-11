@@ -4,7 +4,7 @@ DESCRIPTION=$(t "Enables the services the shell and the menus use: network (Netw
 
 module() {
     local s changed=false
-    for s in NetworkManager.service bluetooth.service power-profiles-daemon.service cups.socket avahi-daemon.service; do
+    for s in NetworkManager.service bluetooth.service power-profiles-daemon.service cups.socket avahi-daemon.service caps-lock-sync.service; do
         systemctl list-unit-files "$s" >/dev/null 2>&1 || continue
         excluded_items - 4 | grep -qx "$s" && continue     # its feature was left out (features module)
         systemctl is-enabled --quiet "$s" 2>/dev/null && continue

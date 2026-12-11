@@ -203,6 +203,21 @@ If the external monitor stays black after boot:
 - Window rule patterns are matched against the **whole** string (RE2 full match): `^Minecraft`
   never matched the title `Minecraft* 26.2 - Un jugador`. Use `Minecraft.*`.
 
+## Caps Lock with several keyboards
+
+- Hyprland keeps one xkb state **per keyboard** and only syncs the LEDs. Caps Lock turned on from
+  one keyboard stayed on, hidden, in the others: the built-in keyboard
+  (`ite-tech.-inc.-ite-device(8910)`, which also sends the Fn hotkeys) had `capsLock: true` with its
+  LED off while the external keyboard was in use, and caps came back on any key from the laptop.
+  Hyprland has no option for this (`share_states` only exists for virtual keyboards).
+- `caps-lock-sync.service` runs `system/usr/local/bin/caps-lock-sync` as root: when Caps Lock is
+  pressed on one keyboard it presses it on every other device with a Caps Lock key (written to
+  `/dev/input/eventN`), so all states stay equal. Caps Lock works as before on every keyboard.
+  Its own presses come back as events and are ignored for 0.5 s. New keyboards are picked up
+  every 2 s.
+- Check: `hyprctl -j devices | jq '.keyboards[] | {name, capsLock}'` shows the same value on all.
+- Discarded: `kb_options = "caps:none"` on the built-in keyboard (it lost Caps Lock).
+
 ## Secure Boot
 
 `sbctl enroll-keys -m` keeps Microsoft's keys: needed for Windows and for the NVIDIA GPU's option
