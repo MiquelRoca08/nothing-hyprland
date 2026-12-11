@@ -156,8 +156,11 @@ If the external monitor stays black after boot:
     `~/.config/wireplumber/scripts`: a `required` component it cannot find stops WirePlumber
     (no audio at all). Check after a change: `journalctl --user -u wireplumber -b`.
   - An app can still set the mic to 100% itself, and that value is stored like a change by hand
-    (WirePlumber cannot tell who changed it). Seen here right after WirePlumber starts, with
-    Discord and Steam voice running; see "Open items" in [CHANGELOG.md](CHANGELOG.md).
+    (WirePlumber cannot tell who changed it). **Discord** does it: its automatic gain control
+    (WebRTC analog AGC) moves the system mic volume every time it opens the mic (login, device
+    change). It is part of the input profile: "Voice Isolation" (default) includes it; "Studio",
+    or "Custom" without automatic gain control, leaves the volume alone. ("Automatically
+    determine input sensitivity" is the voice-activity threshold and does not touch it.)
 - `/var/lib/alsa/asound.state` stores the mixer state (`sudo alsactl store`); `alsa-restore.service`
   restores it on boot. The installer only copies it if it does not exist.
 
